@@ -1,0 +1,8 @@
+{
+  "name": "realty-design-partner",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "kv_namespaces": [{ "binding": "ENQUIRIES", "id": "18c8fffafdd245b39100cffc708da730" }]
+}

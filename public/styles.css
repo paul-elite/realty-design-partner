@@ -8,7 +8,9 @@
   --grey: #8c8c86;        /* 6.1:1 on --bg */
   --dim: #5f5f5a;
   --line: rgba(255, 255, 255, 0.1);
-  --accent: #e8c26a;      /* sand gold: the one warm note */
+  --accent: #fcb814;      /* brand yellow, from the Conxept Elite mark */
+  --accent-2: #f0603c;    /* brand orange, the petal tips */
+  --accent-3: #b8202a;    /* brand red, the deepest fold */
   --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --side: clamp(16px, 2vw, 28px);
@@ -38,8 +40,8 @@ p { margin: 0; text-wrap: pretty; }
   height: 64px; padding: 0 var(--side);
   background: linear-gradient(var(--bg), rgba(6, 6, 6, 0));
 }
-.brand { text-decoration: none; font: 500 20px/1 var(--sans); letter-spacing: -0.03em; color: var(--fg); }
-.brand span { color: var(--accent); font-size: 10px; vertical-align: super; margin-left: 2px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 500 20px/1 var(--sans); letter-spacing: -0.03em; color: var(--fg); }
+.brand img { width: 24px; height: 24px; }
 .nav-links { display: flex; gap: 32px; }
 .nav-links a { position: relative; text-decoration: none; color: var(--fg); transition: color 150ms ease; }
 .nav-links a::after { content: ""; position: absolute; inset: -14px -8px; }
@@ -178,8 +180,8 @@ p { margin: 0; text-wrap: pretty; }
 .plan h3 { margin-top: 40px; font-size: 22px; line-height: 1.2; font-weight: 300; letter-spacing: -0.01em; }
 .plan ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 4px; color: var(--grey); font-size: 14px; }
 .plan li::before { content: "— "; color: var(--dim); }
-.plan-on { background: var(--fg); color: #000; }
-.plan-on .mono, .plan-on ul { color: #5a5a55; }
+.plan-on { background: var(--accent); color: #000; }
+.plan-on .mono, .plan-on ul, .plan-on li::before { color: rgba(0, 0, 0, 0.62); }
 
 /* brief form */
 .form { display: grid; gap: 28px; }
@@ -201,13 +203,13 @@ legend { margin-bottom: 12px; padding: 0; }
 .chip input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .chip span { display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border-radius: 4px; background: var(--raise-2); font: 400 12px/1 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--grey); transition: background-color 150ms ease, color 150ms ease, transform 150ms var(--ease-out); }
 .chip:hover span { color: var(--fg); }
-.chip input:checked + span { background: var(--fg); color: #000; }
+.chip input:checked + span { background: var(--accent); color: #000; }
 .chip input:focus-visible + span { outline: 1px solid var(--accent); outline-offset: 2px; }
 .chip:active span { transform: scale(0.97); }
 .hp { position: absolute !important; left: -9999px; }
 .form-foot { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border: 0; border-radius: 4px; background: var(--fg); color: #000; font: 500 12px/1 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; transition: background-color 150ms ease, transform 150ms var(--ease-out); }
-.btn:hover { background: var(--accent); }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border: 0; border-radius: 4px; background: var(--accent); color: #000; font: 500 12px/1 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; transition: background-color 150ms ease, transform 150ms var(--ease-out); }
+.btn:hover { background: var(--accent-2); }
 .btn:active:not(:disabled) { transform: scale(0.97); }
 .btn:disabled { opacity: 0.6; cursor: progress; }
 .form-msg { font-size: 14px; color: var(--grey); }

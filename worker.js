@@ -3,9 +3,34 @@
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
+// Prices, shown in the visitor's currency (Cloudflare tells us their country).
+// USD and AED are the studio's own prices; NGN is USD at ~₦1,380 (14 Dec 2026), rounded.
+const PRICES = {
+  project: { USD: '$499', AED: '1,599 AED', NGN: '₦690,000', unit: 'per project' },
+  content: { USD: '$1,999', AED: '6,999 AED', NGN: '₦2,760,000', unit: 'per 90 days' },
+};
+const COUNTRY_CURRENCY = { NG: 'NGN', AE: 'AED' };
+const currencyFor = (req, url) => {
+  const forced = (url.searchParams.get('currency') || '').toUpperCase();
+  if (forced in PRICES.project) return forced;
+  return COUNTRY_CURRENCY[req.cf?.country] || 'USD';
+};
+const localisePrices = (res, cur) => new HTMLRewriter()
+  .on('[data-price]', { element(el) { const p = PRICES[el.getAttribute('data-price')]; if (p) el.setInnerContent(p[cur]); } })
+  .on('[data-price-sub]', { element(el) {
+    const p = PRICES[el.getAttribute('data-price-sub')];
+    if (p) el.setInnerContent(cur === 'USD' ? p.unit : `${p.unit} · ${p.USD}`);
+  } })
+  .transform(res);
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    // one address: www and anything else on the domain go to the bare domain
+    if (url.hostname === 'www.conxeptelite.com') {
+      url.hostname = 'conxeptelite.com';
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === '/api/enquiry') {
       if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
       let b;
@@ -22,9 +47,14 @@ export default {
       await env.ENQUIRIES.put(`enquiry:${entry.at}:${crypto.randomUUID().slice(0, 8)}`, JSON.stringify(entry));
       return json({ ok: true });
     }
-    const res = await env.ASSETS.fetch(req);
+    let res = await env.ASSETS.fetch(req);
+    if ((res.headers.get('content-type') || '').includes('text/html')) {
+      res = localisePrices(res, currencyFor(req, url));
+    }
     const out = new Response(res.body, res);
-    out.headers.set('x-robots-tag', 'noindex'); // preview until the user picks a domain
+    if ((out.headers.get('content-type') || '').includes('text/html')) out.headers.set('cache-control', 'private, no-cache');
+    // conxeptelite.com is the real address; keep the workers.dev copy out of search results
+    if (url.hostname !== 'conxeptelite.com') out.headers.set('x-robots-tag', 'noindex');
     return out;
   },
 };

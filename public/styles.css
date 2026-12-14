@@ -60,6 +60,9 @@ p { margin: 0; text-wrap: pretty; }
 .menu-btn[aria-expanded="true"] { color: #000; }
 .menu-btn[aria-expanded="true"]:hover { background: #ececea; }
 .burger { position: relative; display: block; width: 20px; height: 14px; }
+.menu-word, .nav-cta { display: none; }
+.menu-word::after { content: "Menu"; }
+.menu-btn[aria-expanded="true"] .menu-word::after { content: "Close"; }
 .burger i { position: absolute; left: 0; width: 100%; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform 200ms ease-in-out, opacity 150ms ease; }
 .burger i:nth-child(1) { top: 0; }
 .burger i:nth-child(2) { top: calc(50% - 0.75px); }
@@ -323,8 +326,14 @@ legend { margin-bottom: 12px; padding: 0; }
 }
 
 @media (max-width: 860px) {
-  .nav { gap: 16px; }
   .nav-links { display: none; }
+  /* phones: the menu is spelt out, with a call to action beside it, top right */
+  .menu-btn { width: auto; height: 36px; padding: 0 12px; background: var(--raise-2); font: 700 12px/1 var(--sans); font-synthesis: weight; letter-spacing: 0.02em; text-transform: uppercase; }
+  .menu-btn .burger { display: none; }
+  .menu-btn .menu-word { display: block; }
+  .menu-btn[aria-expanded="true"] { background: #000; color: #fff; }
+  .nav-cta { position: relative; z-index: 2; display: inline-flex; height: 36px; padding: 0 14px; text-decoration: none; } /* stays above the open menu sheet */
+  .nav { gap: 8px; }
   .hero-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); opacity: 0.26; }
   .wall-col:nth-child(n+3) { display: none; }
   .side-pics { display: none; }

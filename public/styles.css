@@ -11,7 +11,7 @@
   --accent: #fcb814;      /* brand yellow, from the Conxept Elite mark */
   --accent-2: #f0603c;    /* brand orange, the petal tips */
   --accent-3: #b8202a;    /* brand red, the deepest fold */
-  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Hedvig Letters Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --side: clamp(16px, 2vw, 28px);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

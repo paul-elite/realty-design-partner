@@ -19,6 +19,9 @@
 }
 
 * { box-sizing: border-box; }
+/* upright type only: no italics or browser-faked slants anywhere */
+i, em, cite, var, dfn, address { font-style: normal; }
+html { font-synthesis: none; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 400 16px/1.5 var(--sans); letter-spacing: -0.015em; -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }
@@ -47,7 +50,7 @@ p { margin: 0; text-wrap: pretty; }
 .nav-links a::after { content: ""; position: absolute; inset: -14px -8px; }
 .nav-links a:hover { color: var(--accent); }
 /* menu: grows out of its button (top right), 200ms in / 160ms out */
-.menu-btn { position: relative; margin-left: auto; height: 34px; padding: 0 14px; border: 0; border-radius: 4px; background: var(--raise-2); color: var(--fg); cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 150ms ease-out; }
+.menu-btn { font-weight: 700; font-synthesis: weight; position: relative; margin-left: auto; height: 34px; padding: 0 14px; border: 0; border-radius: 4px; background: var(--raise-2); color: var(--fg); cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 150ms ease-out; }
 .menu-btn::before { content: ""; position: absolute; inset: -5px -4px; }
 .menu-btn:hover { background: #262626; }
 .menu-btn:active { transform: scale(0.97); }
@@ -233,7 +236,7 @@ legend { margin-bottom: 12px; padding: 0; }
 .chip:active span { transform: scale(0.97); }
 .hp { position: absolute !important; left: -9999px; }
 .form-foot { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border: 0; border-radius: 4px; background: var(--accent); color: #000; font: 500 12px/1 var(--mono); letter-spacing: 0.02em; text-transform: uppercase; cursor: pointer; transition: background-color 150ms ease, transform 150ms var(--ease-out); }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border: 0; border-radius: 4px; background: var(--accent); color: #000; font: 700 12px/1 var(--mono); font-synthesis: weight; letter-spacing: 0.02em; text-transform: uppercase; cursor: pointer; transition: background-color 150ms ease, transform 150ms var(--ease-out); }
 .btn:hover { background: var(--accent-2); }
 .btn:active:not(:disabled) { transform: scale(0.97); }
 .btn:disabled { opacity: 0.6; cursor: progress; }
@@ -278,3 +281,6 @@ legend { margin-bottom: 12px; padding: 0; }
   .steps p { grid-column: 2; }
   .plans, .form .row, .promises { grid-template-columns: 1fr; }
 }
+
+/* keep the list clear of the plan button (the .plan ul shorthand above resets margins) */
+.plan ul { margin-bottom: 32px; }

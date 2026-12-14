@@ -71,7 +71,7 @@ form.addEventListener('submit', async e => {
     msg.textContent = err.message;
   } finally {
     btn.disabled = false;
-    btn.innerHTML = '<span class="label-text">Send brief</span> <span aria-hidden="true">↗</span>';
+    btn.innerHTML = '<span class="label-text">Send brief</span>';
   }
 });
 

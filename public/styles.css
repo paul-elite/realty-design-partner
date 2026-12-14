@@ -61,6 +61,14 @@ p { margin: 0; text-wrap: pretty; }
 .menu-links a { display: flex; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--fg); font-size: 28px; line-height: 1.1; letter-spacing: -0.035em; transition: color 150ms ease; }
 .menu-links a:hover, .menu-links a:focus-visible { color: var(--accent); outline: none; }
 .menu-links i { font-style: normal; font-size: 13px; letter-spacing: 0; color: var(--grey); font-variant-numeric: tabular-nums; }
+.menu-currency { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.menu-currency .mono { color: var(--grey); }
+.seg { display: flex; gap: 2px; padding: 2px; border-radius: 6px; background: var(--bg); }
+.seg button { position: relative; height: 30px; padding: 0 10px; border: 0; border-radius: 4px; background: transparent; color: var(--grey); font: 400 13px/1 var(--sans); letter-spacing: -0.015em; cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 150ms ease-out; }
+.seg button::before { content: ""; position: absolute; inset: -7px -1px; }
+.seg button:hover { color: var(--fg); }
+.seg button:active { transform: scale(0.97); }
+.seg button[aria-pressed="true"] { background: var(--raise-2); color: var(--fg); }
 .menu-cta { width: 100%; justify-content: center; margin-top: 20px; text-decoration: none; }
 .menu-foot { margin-top: 16px; color: var(--grey); font-variant-numeric: tabular-nums; }
 .menu-foot time { color: var(--fg); }
@@ -262,7 +270,7 @@ legend { margin-bottom: 12px; padding: 0; }
   html { scroll-behavior: auto; }
   .wall-col { animation: none; }
   .menu, .menu[data-state] { transform: none; }
-  .menu-btn:active { transform: none; }
+  .menu-btn:active, .seg button:active { transform: none; }
   .reveal { transform: none; transition: opacity 200ms ease-out; }
   .card:hover .card-media img, .btn:active, .chip:active span { transform: none; }
   .rows details[open] p { animation: none; }

@@ -10,17 +10,25 @@ const PRICES = {
   content: { USD: '$1,999', AED: '6,999 AED', NGN: '₦2,760,000', unit: 'per 90 days' },
 };
 const COUNTRY_CURRENCY = { NG: 'NGN', AE: 'AED' };
+// Order: ?currency= (preview), the visitor's choice from the menu switch (cookie), their country, USD.
 const currencyFor = (req, url) => {
   const forced = (url.searchParams.get('currency') || '').toUpperCase();
   if (forced in PRICES.project) return forced;
+  const chosen = ((req.headers.get('cookie') || '').match(/(?:^|;\s*)currency=([A-Z]{3})/) || [])[1];
+  if (chosen && chosen in PRICES.project) return chosen;
   return COUNTRY_CURRENCY[req.cf?.country] || 'USD';
 };
+// Each price gets its amount in the chosen currency (no equivalents), plus all three as data-
+// attributes so the menu's currency switch can change them in place without a reload.
 const localisePrices = (res, cur) => new HTMLRewriter()
-  .on('[data-price]', { element(el) { const p = PRICES[el.getAttribute('data-price')]; if (p) el.setInnerContent(p[cur]); } })
-  .on('[data-price-sub]', { element(el) {
-    const p = PRICES[el.getAttribute('data-price-sub')];
-    if (p) el.setInnerContent(cur === 'USD' ? p.unit : `${p.unit} · ${p.USD}`);
+  .on('[data-price]', { element(el) {
+    const p = PRICES[el.getAttribute('data-price')]; if (!p) return;
+    for (const c of ['USD', 'AED', 'NGN']) el.setAttribute('data-' + c.toLowerCase(), p[c]);
+    el.setInnerContent(p[cur]);
   } })
+  .on('[data-price-sub]', { element(el) { const p = PRICES[el.getAttribute('data-price-sub')]; if (p) el.setInnerContent(p.unit); } })
+  .on('[data-currency-option]', { element(el) { el.setAttribute('aria-pressed', String(el.getAttribute('data-currency-option') === cur)); } })
+  .on('html', { element(el) { el.setAttribute('data-currency', cur); } })
   .transform(res);
 
 export default {

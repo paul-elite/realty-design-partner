@@ -95,3 +95,12 @@ menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expan
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); } });
 document.addEventListener('click', (e) => { if (menuBtn.getAttribute('aria-expanded') === 'true' && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });
+
+// Currency switch in the menu: swaps every price in place and remembers the choice for a year
+document.querySelectorAll('[data-currency-option]').forEach(btn => btn.addEventListener('click', () => {
+  const cur = btn.dataset.currencyOption;
+  document.querySelectorAll('[data-price]').forEach(el => { const v = el.getAttribute('data-' + cur.toLowerCase()); if (v) el.textContent = v; });
+  document.querySelectorAll('[data-currency-option]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  document.documentElement.dataset.currency = cur;
+  document.cookie = `currency=${cur}; path=/; max-age=31536000; SameSite=Lax; Secure`;
+}));

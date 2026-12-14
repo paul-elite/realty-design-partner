@@ -75,26 +75,37 @@ form.addEventListener('submit', async e => {
   }
 });
 
-// Menu (in place of the header clocks): opens from its button, closes on Escape, outside click or a link
+// Menu: a white sheet that grows from the Menu button as a circle until it fills the page,
+// and shrinks back into the button on close. Escape or any link closes it.
 const menuBtn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
 let menuTimer;
+const placeMenuOrigin = () => {
+  const r = menuBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  menu.style.setProperty('--mx', x + 'px'); menu.style.setProperty('--my', y + 'px'); menu.style.setProperty('--mr', Math.ceil(far + 2) + 'px');
+};
 const setMenu = (open) => {
   clearTimeout(menuTimer);
   menuBtn.setAttribute('aria-expanded', String(open));
   menuBtn.textContent = open ? 'Close' : 'Menu';
+  placeMenuOrigin();
   if (open) {
     menu.hidden = false;
-    requestAnimationFrame(() => requestAnimationFrame(() => { menu.dataset.state = 'open'; }));
-    menu.querySelector('a')?.focus({ preventScroll: true });
+    document.documentElement.classList.add('menu-open');
+    menu.getBoundingClientRect(); // commit the closed circle before growing it
+    menu.dataset.state = 'open';
+    menu.querySelector('.menu-links a')?.focus({ preventScroll: true });
   } else {
     menu.dataset.state = 'closed';
-    menuTimer = setTimeout(() => { menu.hidden = true; }, 160);
+    // unlock scrolling straight away so a clicked link can scroll the page while the circle shrinks
+    document.documentElement.classList.remove('menu-open');
+    menuTimer = setTimeout(() => { menu.hidden = true; }, 240);
   }
 };
 menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); } });
-document.addEventListener('click', (e) => { if (menuBtn.getAttribute('aria-expanded') === 'true' && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });
+addEventListener('resize', () => { if (!menu.hidden) placeMenuOrigin(); });
 
 // Currency switch in the menu: swaps every price in place and remembers the choice for a year
 document.querySelectorAll('[data-currency-option]').forEach(btn => btn.addEventListener('click', () => {

@@ -49,29 +49,35 @@ p { margin: 0; text-wrap: pretty; }
 .nav-links a { position: relative; text-decoration: none; color: var(--fg); transition: color 150ms ease; }
 .nav-links a::after { content: ""; position: absolute; inset: -14px -8px; }
 .nav-links a:hover { color: var(--accent); }
-/* menu: grows out of its button (top right), 200ms in / 160ms out */
-.menu-btn { font-weight: 700; font-synthesis: weight; position: relative; margin-left: auto; height: 34px; padding: 0 14px; border: 0; border-radius: 4px; background: var(--raise-2); color: var(--fg); cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 150ms ease-out; }
+/* menu: a white sheet that grows out of the Menu button as a circle and fills the page (300ms);
+   closing runs the same circle back into the button (240ms). JS sets --mx/--my (button centre) and --mr. */
+.menu-btn { font-weight: 700; font-synthesis: weight; position: relative; z-index: 2; margin-left: auto; height: 34px; padding: 0 14px; border: 0; border-radius: 4px; background: var(--raise-2); color: var(--fg); cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 150ms ease-out; }
 .menu-btn::before { content: ""; position: absolute; inset: -5px -4px; }
 .menu-btn:hover { background: #262626; }
 .menu-btn:active { transform: scale(0.97); }
-.menu-btn[aria-expanded="true"] { background: var(--accent); color: #000; }
-.menu { position: fixed; top: 56px; right: var(--side); z-index: 30; width: min(380px, calc(100vw - 2 * var(--side))); padding: 12px 20px 20px; border-radius: 8px; background: var(--raise); box-shadow: 0 0 0 1px var(--line), 0 32px 64px -24px rgba(0, 0, 0, 0.9); transform-origin: top right; transition: opacity 200ms ease-out, transform 200ms ease-out; }
-.menu[data-state="open"] { opacity: 1; transform: scale(1); will-change: transform; }
-.menu[data-state="closed"] { opacity: 0; transform: scale(0.95); transition-duration: 160ms; pointer-events: none; }
-.menu-links a { display: flex; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--fg); font-size: 28px; line-height: 1.1; letter-spacing: -0.035em; transition: color 150ms ease; }
-.menu-links a:hover, .menu-links a:focus-visible { color: var(--accent); outline: none; }
-.menu-links i { font-style: normal; font-size: 13px; letter-spacing: 0; color: var(--grey); font-variant-numeric: tabular-nums; }
-.menu-currency { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
-.menu-currency .mono { color: var(--grey); }
-.seg { display: flex; gap: 2px; padding: 2px; border-radius: 6px; background: var(--bg); }
-.seg button { position: relative; height: 30px; padding: 0 10px; border: 0; border-radius: 4px; background: transparent; color: var(--grey); font: 400 13px/1 var(--sans); letter-spacing: -0.015em; cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 150ms ease-out; }
-.seg button::before { content: ""; position: absolute; inset: -7px -1px; }
-.seg button:hover { color: var(--fg); }
+.menu-btn[aria-expanded="true"] { background: #000; color: #fff; }
+.menu { position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; padding: 18px var(--side) 32px; background: #fff; color: #000;
+  clip-path: circle(0px at var(--mx, calc(100% - 48px)) var(--my, 32px)); transition: clip-path 300ms ease-out; will-change: clip-path; }
+.menu[data-state="open"] { clip-path: circle(var(--mr, 150vmax) at var(--mx, calc(100% - 48px)) var(--my, 32px)); }
+.menu[data-state="closed"] { transition-duration: 240ms; }
+.menu[hidden] { display: none; }
+.menu-brand { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; text-decoration: none; color: #000; font: 500 20px/1 var(--sans); letter-spacing: -0.045em; height: 28px; }
+.menu-brand img { width: 24px; height: 24px; }
+.menu-links { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 1100px; }
+.menu-links a { display: flex; align-items: baseline; gap: 20px; padding: 8px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.1); text-decoration: none; color: #000; font-size: clamp(36px, 6.4vh, 72px); line-height: 1.05; letter-spacing: -0.045em; transition: color 150ms ease; }
+.menu-links a:hover, .menu-links a:focus-visible { color: var(--accent-3); outline: none; }
+.menu-links i { font-style: normal; font-size: 14px; letter-spacing: 0; color: #777; font-variant-numeric: tabular-nums; min-width: 2ch; }
+.menu-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-top: 24px; }
+.menu-currency { display: flex; align-items: center; gap: 14px; }
+.menu-currency .mono { color: #777; }
+.seg { display: flex; gap: 2px; padding: 3px; border-radius: 8px; background: #f0f0ee; }
+.seg button { position: relative; height: 34px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent; color: #555; font: 400 14px/1 var(--sans); letter-spacing: -0.015em; cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 150ms ease-out; }
+.seg button::before { content: ""; position: absolute; inset: -5px -1px; }
+.seg button:hover { color: #000; }
 .seg button:active { transform: scale(0.97); }
-.seg button[aria-pressed="true"] { background: var(--raise-2); color: var(--fg); }
-.menu-cta { width: 100%; justify-content: center; margin-top: 20px; text-decoration: none; }
-.menu-foot { margin-top: 16px; color: var(--grey); font-variant-numeric: tabular-nums; }
-.menu-foot time { color: var(--fg); }
+.seg button[aria-pressed="true"] { background: #000; color: #fff; }
+.menu-cta { text-decoration: none; }
+html.menu-open { overflow: hidden; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: 96px var(--side) 28px; overflow: hidden; }
@@ -293,7 +299,8 @@ legend { margin-bottom: 12px; padding: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .wall-col { animation: none; }
-  .menu, .menu[data-state] { transform: none; }
+  .menu, .menu[data-state] { clip-path: none; transition: opacity 150ms ease-out; }
+  .menu[data-state="closed"] { opacity: 0; }
   .menu-btn:active, .seg button:active, .tabs [role="tab"]:active { transform: none; }
   .tab-panel:not([hidden]) { animation: none; }
   .reveal { transform: none; transition: opacity 200ms ease-out; }

@@ -5,11 +5,9 @@ const tick = () => clocks.forEach(el => { el.textContent = fmt.get(el).format(ne
 tick();
 setInterval(tick, 15000);
 
-// Nav border once the page scrolls
-const nav = document.querySelector('.nav');
-const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
-addEventListener('scroll', onScroll, { passive: true });
-onScroll();
+// The hero's drifting column loops: a second copy of the pictures follows the first
+const media = document.querySelector('.hero-media');
+if (media) [...media.children].forEach(n => media.appendChild(n.cloneNode(true)));
 
 // Reveal on scroll; siblings arriving together stagger slightly
 const io = new IntersectionObserver(entries => {
@@ -37,7 +35,7 @@ form.addEventListener('submit', async e => {
     return;
   }
   btn.disabled = true;
-  btn.innerHTML = '<span class="spin" aria-hidden="true"></span><span class="label">Sending…</span>';
+  btn.innerHTML = '<span class="spin" aria-hidden="true"></span><span class="label-text">Sending…</span>';
   msg.className = 'form-msg';
   msg.textContent = '';
   try {
@@ -52,6 +50,6 @@ form.addEventListener('submit', async e => {
     msg.textContent = err.message;
   } finally {
     btn.disabled = false;
-    btn.innerHTML = '<span class="label">Send brief</span>';
+    btn.innerHTML = '<span class="label-text">Send brief</span> <span aria-hidden="true">↗</span>';
   }
 });

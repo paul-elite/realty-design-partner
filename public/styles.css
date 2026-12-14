@@ -158,6 +158,11 @@ p { margin: 0; text-wrap: pretty; }
 @keyframes open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
 /* markets */
+.promises { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.promise { padding: 28px; border-radius: 6px; background: var(--raise); }
+.promise .mono { color: var(--accent); }
+.promise h3 { margin-top: 32px; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; }
+.promise p { margin-top: 10px; color: var(--grey); max-width: 42ch; }
 .markets { display: grid; gap: 12px; }
 .market { padding: 28px; border-radius: 6px; background: var(--raise); }
 .market header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
@@ -257,5 +262,5 @@ legend { margin-bottom: 12px; padding: 0; }
   .card-solo { width: 100%; }
   .steps li { grid-template-columns: 96px minmax(0, 1fr); }
   .steps p { grid-column: 2; }
-  .plans, .form .row { grid-template-columns: 1fr; }
+  .plans, .form .row, .promises { grid-template-columns: 1fr; }
 }

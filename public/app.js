@@ -5,8 +5,9 @@ const tick = () => clocks.forEach(el => { el.textContent = fmt.get(el).format(ne
 tick();
 setInterval(tick, 15000);
 
-// The hero's wall of work: each column loops, so a second copy of its pictures follows the first
-document.querySelectorAll('.wall-col').forEach(col => [...col.children].forEach(n => col.appendChild(n.cloneNode(true))));
+// The hero's wall of work: each column loops, so two more copies of its pictures follow the first
+// (the CSS moves it by exactly one copy, a third of its height, so the seam never shows)
+document.querySelectorAll('.wall-col').forEach(col => { const kids = [...col.children]; for (let i = 0; i < 2; i++) kids.forEach(n => col.appendChild(n.cloneNode(true))); });
 
 // Strips of work between sections slide sideways as the page scrolls past them
 const strips = [...document.querySelectorAll('.strip')];

@@ -65,7 +65,7 @@ p { margin: 0; text-wrap: pretty; }
 .wall-col:nth-child(3) { animation-duration: 100s; }
 .wall-col:nth-child(4) { animation-duration: 140s; animation-direction: reverse; }
 .wall-col img { width: 100%; border-radius: 6px; }
-@keyframes drift { to { transform: translateY(-50%); } }
+@keyframes drift { to { transform: translateY(calc(-100% / 3 - 4px)); } }
 .hero-foot { position: relative; display: grid; gap: 28px; width: 100%; }
 .hero-title { font-size: clamp(40px, 5.4vw, 84px); line-height: 1.02; }
 .hero-title span { display: block; }

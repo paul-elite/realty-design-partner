@@ -87,7 +87,6 @@ p { margin: 0; text-wrap: pretty; }
 .seg button:hover { color: #000; }
 .seg button:active { transform: scale(0.97); }
 .seg button[aria-pressed="true"] { background: #000; color: #fff; }
-.menu-cta { text-decoration: none; }
 html.menu-open { overflow: hidden; }
 
 /* ---------- hero ---------- */
@@ -109,8 +108,11 @@ html.menu-open { overflow: hidden; }
 .wall-col img { width: 100%; border-radius: 6px; }
 @keyframes drift { to { transform: translateY(calc(-100% / 3 - 4px)); } }
 .hero-foot { position: relative; display: grid; gap: 28px; width: 100%; }
-.hero-title { font-size: clamp(40px, 5.4vw, 84px); line-height: 1.02; color: var(--fg); }
-.hero-title span { display: block; }
+.hero-title { font-size: clamp(38px, 8.2vw, 136px); line-height: 0.98; letter-spacing: -0.05em; color: var(--grey); }
+.hero-title b { font-weight: inherit; color: var(--fg); }
+.hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.hero-cta { height: 52px; padding: 0 24px; font-size: 13px; text-decoration: none; }
+.hero-title .line { display: block; }
 .hero-side { max-width: 44ch; color: var(--grey); font-size: 17px; }
 .hero-side b { color: var(--fg); font-weight: 400; }
 

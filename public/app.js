@@ -87,7 +87,7 @@ const placeMenuOrigin = () => {
 const setMenu = (open) => {
   clearTimeout(menuTimer);
   menuBtn.setAttribute('aria-expanded', String(open));
-  menuBtn.textContent = open ? 'Close' : 'Menu';
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   placeMenuOrigin();
   if (open) {
     menu.hidden = false;

@@ -30,7 +30,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 ::selection { background: var(--accent); color: #000; }
 
-.mono, .label, .nav-links a, .menu-btn, .bracket { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; }
+.mono, .label, .nav-links a, .bracket { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; }
 
 /* the two-tone line: the first part white, the rest grey */
 .two-tone { color: var(--grey); font-weight: 300; letter-spacing: -0.035em; }
@@ -51,11 +51,22 @@ p { margin: 0; text-wrap: pretty; }
 .nav-links a:hover { color: var(--accent); }
 /* menu: a white sheet that grows out of the Menu button as a circle and fills the page (300ms);
    closing runs the same circle back into the button (240ms). JS sets --mx/--my (button centre) and --mr. */
-.menu-btn { font-weight: 700; font-synthesis: weight; position: relative; z-index: 2; margin-left: auto; height: 34px; padding: 0 14px; border: 0; border-radius: 4px; background: var(--raise-2); color: var(--fg); cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 150ms ease-out; }
-.menu-btn::before { content: ""; position: absolute; inset: -5px -4px; }
-.menu-btn:hover { background: #262626; }
+/* hamburger: three lines that fold into an X while the menu is open (200ms, ease-in-out: they move on screen) */
+.menu-btn { position: relative; z-index: 2; margin-left: auto; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--fg); cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 150ms ease-out; }
+.menu-btn::before { content: ""; position: absolute; inset: -2px; }
+.menu-btn:hover { background: var(--raise-2); }
 .menu-btn:active { transform: scale(0.97); }
-.menu-btn[aria-expanded="true"] { background: #000; color: #fff; }
+.menu-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.menu-btn[aria-expanded="true"] { color: #000; }
+.menu-btn[aria-expanded="true"]:hover { background: #ececea; }
+.burger { position: relative; display: block; width: 20px; height: 14px; }
+.burger i { position: absolute; left: 0; width: 100%; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform 200ms ease-in-out, opacity 150ms ease; }
+.burger i:nth-child(1) { top: 0; }
+.burger i:nth-child(2) { top: calc(50% - 0.75px); }
+.burger i:nth-child(3) { bottom: 0; }
+.menu-btn[aria-expanded="true"] .burger i:nth-child(1) { transform: translateY(6.25px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] .burger i:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] .burger i:nth-child(3) { transform: translateY(-6.25px) rotate(-45deg); }
 .menu { position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; padding: 18px var(--side) 32px; background: #fff; color: #000;
   clip-path: circle(0px at var(--mx, calc(100% - 48px)) var(--my, 32px)); transition: clip-path 300ms ease-out; will-change: clip-path; }
 .menu[data-state="open"] { clip-path: circle(var(--mr, 150vmax) at var(--mx, calc(100% - 48px)) var(--my, 32px)); }
@@ -302,6 +313,7 @@ legend { margin-bottom: 12px; padding: 0; }
   .menu, .menu[data-state] { clip-path: none; transition: opacity 150ms ease-out; }
   .menu[data-state="closed"] { opacity: 0; }
   .menu-btn:active, .seg button:active, .tabs [role="tab"]:active { transform: none; }
+  .burger i { transition: opacity 150ms ease; }
   .tab-panel:not([hidden]) { animation: none; }
   .reveal { transform: none; transition: opacity 200ms ease-out; }
   .card:hover .card-media img, .btn:active, .chip:active span { transform: none; }

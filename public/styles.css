@@ -12,7 +12,7 @@
   --accent-2: #f0603c;    /* brand orange, the petal tips */
   --accent-3: #b8202a;    /* brand red, the deepest fold */
   --sans: "Hedvig Letters Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Hedvig Letters Serif", Georgia, serif; /* small labels */
+  --mono: var(--sans); /* small labels: same sans, uppercase */
   --side: clamp(16px, 2vw, 28px);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);

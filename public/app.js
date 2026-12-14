@@ -74,3 +74,24 @@ form.addEventListener('submit', async e => {
     btn.innerHTML = '<span class="label-text">Send brief</span> <span aria-hidden="true">↗</span>';
   }
 });
+
+// Menu (in place of the header clocks): opens from its button, closes on Escape, outside click or a link
+const menuBtn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+let menuTimer;
+const setMenu = (open) => {
+  clearTimeout(menuTimer);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.textContent = open ? 'Close' : 'Menu';
+  if (open) {
+    menu.hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => { menu.dataset.state = 'open'; }));
+    menu.querySelector('a')?.focus({ preventScroll: true });
+  } else {
+    menu.dataset.state = 'closed';
+    menuTimer = setTimeout(() => { menu.hidden = true; }, 160);
+  }
+};
+menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); } });
+document.addEventListener('click', (e) => { if (menuBtn.getAttribute('aria-expanded') === 'true' && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });

@@ -4,10 +4,23 @@ const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 // Prices, shown in the visitor's currency (Cloudflare tells us their country).
-// USD and AED are the studio's own prices; NGN is USD at ~₦1,380 (14 Dec 2026), rounded.
+// Launch, 90 days and the Socials tiers/add-ons are the studio's own USD/AED figures; Website and Lead gen
+// prices were set by the user on 14 Dec 2026 in USD (AED at the 3.6725 peg, rounded). NGN is USD at ~₦1,380, rounded.
 const PRICES = {
   project: { USD: '$499', AED: '1,599 AED', NGN: '₦690,000', unit: 'per project' },
   content: { USD: '$1,999', AED: '6,999 AED', NGN: '₦2,760,000', unit: 'per 90 days' },
+  essential: { USD: '$950', AED: '3,500 AED', NGN: '₦1,310,000', unit: 'per package' },
+  standard: { USD: '$1,495', AED: '5,500 AED', NGN: '₦2,060,000', unit: 'per package' },
+  premium: { USD: '$2,040', AED: '7,500 AED', NGN: '₦2,820,000', unit: 'per package' },
+  stories: { USD: '$135', AED: '500 AED', NGN: '₦190,000', unit: 'add-on' },
+  reels: { USD: '$220', AED: '800 AED', NGN: '₦300,000', unit: 'add-on' },
+  audit: { USD: '$270', AED: '1,000 AED', NGN: '₦370,000', unit: 'add-on' },
+  webpage: { USD: '$499', AED: '1,599 AED', NGN: '₦690,000', unit: 'per project' },
+  webbrochure: { USD: '$1,499', AED: '5,500 AED', NGN: '₦2,070,000', unit: 'per project' },
+  weblistings: { USD: '$3,499', AED: '12,850 AED', NGN: '₦4,830,000', unit: 'per project' },
+  leadcapture: { USD: '$299', AED: '1,100 AED', NGN: '₦410,000', unit: 'per project' },
+  leadlanding: { USD: '$699', AED: '2,550 AED', NGN: '₦960,000', unit: 'per project' },
+  leadnurture: { USD: '$1,299', AED: '4,750 AED', NGN: '₦1,790,000', unit: 'per month' },
 };
 const COUNTRY_CURRENCY = { NG: 'NGN', AE: 'AED' };
 // Order: ?currency= (preview), the visitor's choice from the menu switch (cookie), their country, USD.

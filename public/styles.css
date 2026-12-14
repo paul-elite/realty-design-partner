@@ -86,6 +86,10 @@ p { margin: 0; text-wrap: pretty; }
 .scope { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 4px; color: var(--grey); }
 .scope li::before { content: "— "; color: var(--dim); }
 .stack { display: grid; gap: 12px; }
+.split + .split { margin-top: clamp(96px, 12vw, 180px); }
+.card-square .card-media img { aspect-ratio: 1 / 1; object-position: center; }
+.card-solo { width: 70%; }
+.card-solo:not(.card-square) .card-media img { aspect-ratio: 1037 / 1300; }
 .card { margin: 0; }
 .card-media { overflow: hidden; border-radius: 6px; background: var(--raise); }
 .card-media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 600ms var(--ease-out); }
@@ -129,6 +133,7 @@ p { margin: 0; text-wrap: pretty; }
 .side-pics { display: flex; gap: 12px; margin-top: 40px; max-width: 420px; }
 .side-pics > * { min-width: 0; flex: 1; }
 .side-pics > img { border-radius: 6px; object-fit: cover; aspect-ratio: 4 / 5; object-position: top; }
+.side-pics > img.sq { aspect-ratio: 1 / 1; flex: 0 0 38%; align-self: start; }
 .side-pics .browser img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 .side-pics > .browser:only-child { max-width: 420px; }
 .side-phones { max-width: 300px; gap: 16px; }
@@ -239,6 +244,7 @@ legend { margin-bottom: 12px; padding: 0; }
   .side-pics { display: none; }
   .hero-foot, .split { grid-template-columns: 1fr; }
   .sticky { position: static; }
+  .card-solo { width: 100%; }
   .steps li { grid-template-columns: 96px minmax(0, 1fr); }
   .steps p { grid-column: 2; }
   .plans, .form .row { grid-template-columns: 1fr; }

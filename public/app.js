@@ -104,3 +104,24 @@ document.querySelectorAll('[data-currency-option]').forEach(btn => btn.addEventL
   document.documentElement.dataset.currency = cur;
   document.cookie = `currency=${cur}; path=/; max-age=31536000; SameSite=Lax; Secure`;
 }));
+
+// Offer tabs (Socials / Website / Lead gen): click or arrow keys, standard tablist behaviour
+const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
+const selectTab = (tab, focus) => {
+  tabs.forEach(t => {
+    const on = t === tab;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  });
+  if (focus) tab.focus();
+};
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => selectTab(t));
+  t.addEventListener('keydown', (e) => {
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (step) { e.preventDefault(); selectTab(tabs[(i + step + tabs.length) % tabs.length], true); }
+    if (e.key === 'Home') { e.preventDefault(); selectTab(tabs[0], true); }
+    if (e.key === 'End') { e.preventDefault(); selectTab(tabs[tabs.length - 1], true); }
+  });
+});

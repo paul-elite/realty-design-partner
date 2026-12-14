@@ -86,7 +86,7 @@ p { margin: 0; text-wrap: pretty; }
 .seg button::before { content: ""; position: absolute; inset: -5px -1px; }
 .seg button:hover { color: #000; }
 .seg button:active { transform: scale(0.97); }
-.seg button[aria-pressed="true"] { background: #000; color: #fff; }
+.seg button[aria-pressed="true"] { background: #fff; color: #000; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.06); }
 html.menu-open { overflow: hidden; }
 
 /* ---------- hero ---------- */

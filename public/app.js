@@ -5,9 +5,29 @@ const tick = () => clocks.forEach(el => { el.textContent = fmt.get(el).format(ne
 tick();
 setInterval(tick, 15000);
 
-// The hero's drifting column loops: a second copy of the pictures follows the first
-const media = document.querySelector('.hero-media');
-if (media) [...media.children].forEach(n => media.appendChild(n.cloneNode(true)));
+// The hero's wall of work: each column loops, so a second copy of its pictures follows the first
+document.querySelectorAll('.wall-col').forEach(col => [...col.children].forEach(n => col.appendChild(n.cloneNode(true))));
+
+// Strips of work between sections slide sideways as the page scrolls past them
+const strips = [...document.querySelectorAll('.strip')];
+if (strips.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let raf = 0;
+  const move = () => {
+    raf = 0;
+    strips.forEach((w, i) => {
+      const t = w.firstElementChild, r = w.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const spare = Math.max(0, t.scrollWidth - w.clientWidth);
+      const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+      const x = i % 2 ? -spare * (1 - p) : -spare * p; // alternate strips run opposite ways
+      t.style.transform = `translate3d(${x}px,0,0)`;
+    });
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(move); };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  move();
+}
 
 // Reveal on scroll; siblings arriving together stagger slightly
 const io = new IntersectionObserver(entries => {

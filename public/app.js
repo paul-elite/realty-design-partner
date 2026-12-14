@@ -104,7 +104,6 @@ const setMenu = (open) => {
 };
 menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
-document.querySelector('.nav-cta')?.addEventListener('click', () => { if (menuBtn.getAttribute('aria-expanded') === 'true') setMenu(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); } });
 addEventListener('resize', () => { if (!menu.hidden) placeMenuOrigin(); });
 

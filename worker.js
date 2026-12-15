@@ -7,6 +7,10 @@ const json = (body, status = 200) =>
 // Launch, 90 days and the Socials tiers/add-ons are the studio's own USD/AED figures; Website and Lead gen
 // prices were set by the user on 14 Dec 2026 in USD (AED at the 3.6725 peg, rounded). NGN is USD at ~₦1,380, rounded.
 const PRICES = {
+  vidreel: { USD: '$299', AED: '1,100 AED', NGN: '₦410,000', unit: 'per reel' },
+  vidlisting: { USD: '$799', AED: '2,950 AED', NGN: '₦1,100,000', unit: 'per video' },
+  vidlaunch: { USD: '$1,999', AED: '6,999 AED', NGN: '₦2,760,000', unit: 'per launch' },
+  vidmonthly: { USD: '$1,199', AED: '4,400 AED', NGN: '₦1,650,000', unit: 'per month' },
   project: { USD: '$499', AED: '1,599 AED', NGN: '₦690,000', unit: 'per project' },
   content: { USD: '$1,999', AED: '6,999 AED', NGN: '₦2,760,000', unit: 'per 90 days' },
   essential: { USD: '$950', AED: '3,500 AED', NGN: '₦1,310,000', unit: 'per package' },

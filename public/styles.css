@@ -251,8 +251,9 @@ html.menu-open { overflow: hidden; }
 .addons li::before { content: none; }
 .addons b { display: block; font-weight: 400; font-size: 16px; color: var(--fg); }
 .addon-price { color: var(--fg); font-size: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tabs { display: inline-flex; justify-self: start; gap: 2px; padding: 3px; border-radius: 8px; background: var(--raise); }
-.tabs [role="tab"] { position: relative; height: 40px; padding: 0 18px; border: 0; border-radius: 6px; background: transparent; color: var(--grey); font: 400 15px/1 var(--sans); letter-spacing: -0.015em; cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 150ms ease-out; }
+.tabs { display: inline-flex; justify-self: start; max-width: 100%; overflow-x: auto; scrollbar-width: none; gap: 2px; padding: 3px; border-radius: 8px; background: var(--raise); }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs [role="tab"] { flex: none; white-space: nowrap; position: relative; height: 40px; padding: 0 18px; border: 0; border-radius: 6px; background: transparent; color: var(--grey); font: 400 15px/1 var(--sans); letter-spacing: -0.015em; cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 150ms ease-out; }
 .tabs [role="tab"]:hover { color: var(--fg); }
 .tabs [role="tab"]:active { transform: scale(0.97); }
 .tabs [role="tab"][aria-selected="true"] { background: var(--fg); color: #000; }

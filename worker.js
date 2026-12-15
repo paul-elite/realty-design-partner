@@ -4,13 +4,20 @@ const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 // Prices, shown in the visitor's currency (Cloudflare tells us their country).
-// Launch, 90 days and the Socials tiers/add-ons are the studio's own USD/AED figures; Website and Lead gen
+// Launch, 90 days and the Socials tiers/add-ons are the studio's own USD/AED figures; Brand, Campaigns, Partner and Website care
+// were approved by the user on 14 Dec 2026 from the strategy page; Website and Lead gen
 // prices were set by the user on 14 Dec 2026 in USD (AED at the 3.6725 peg, rounded). NGN is USD at ~₦1,380, rounded.
 const PRICES = {
   vidreel: { USD: '$299', AED: '1,100 AED', NGN: '₦410,000', unit: 'per reel' },
   vidlisting: { USD: '$799', AED: '2,950 AED', NGN: '₦1,100,000', unit: 'per video' },
   vidlaunch: { USD: '$1,999', AED: '6,999 AED', NGN: '₦2,760,000', unit: 'per launch' },
   vidmonthly: { USD: '$1,199', AED: '4,400 AED', NGN: '₦1,650,000', unit: 'per month' },
+  brandess: { USD: '$1,500', AED: '5,500 AED', NGN: '₦2,070,000', unit: 'per project' },
+  brandfull: { USD: '$3,500', AED: '12,850 AED', NGN: '₦4,830,000', unit: 'per project' },
+  webcare: { USD: '$199', AED: '730 AED', NGN: '₦270,000', unit: 'per month' },
+  camplaunch: { USD: '$3,999', AED: '14,700 AED', NGN: '₦5,520,000', unit: 'per campaign' },
+  campsig: { USD: '$6,999', AED: '25,700 AED', NGN: '₦9,660,000', unit: 'per campaign' },
+  partner: { USD: '$3,500', AED: '12,850 AED', NGN: '₦4,830,000', unit: 'from, per month' },
   project: { USD: '$499', AED: '1,599 AED', NGN: '₦690,000', unit: 'per project' },
   content: { USD: '$1,999', AED: '6,999 AED', NGN: '₦2,760,000', unit: 'per 90 days' },
   essential: { USD: '$950', AED: '3,500 AED', NGN: '₦1,310,000', unit: 'per package' },
